@@ -1,0 +1,46 @@
+{
+  "description": "截图+实现类 case，需要通过 Claude Code CLI 或 IDE 插件以 agent 模式执行评估",
+  "how_to_run": "在项目根目录下使用 Claude Code 插件，逐个发送 prompt（附带截图），观察完整的 agent 执行流程",
+  "cases": [
+    {
+      "id": "CASE-1",
+      "category": "screenshot-analysis",
+      "type": "consultation",
+      "name": "单张聊天界面截图分析",
+      "prompt": "这个界面用 Nexconn 能实现吗？",
+      "images": ["static/image/feishu_view.png"],
+      "expected_behavior": "分析截图中的功能点，映射到 SDK 能力，输出分析后停止等待确认",
+      "scoring_dimensions": ["screenshot_understanding", "sdk_reasonableness", "product_completeness"]
+    },
+    {
+      "id": "CASE-2",
+      "category": "screenshot-analysis",
+      "type": "integration",
+      "name": "多张截图含第三方品牌",
+      "prompt": "按这些截图帮我实现",
+      "images": ["static/image/feishu.png", "static/image/feishu_logning.png", "static/image/feishu_view.png"],
+      "expected_behavior": "执行截图清单，丢弃第三方品牌页，标记登录页为应用层（超出 SDK 范围），仅对聊天界面进行实现",
+      "scoring_dimensions": ["screenshot_understanding", "skill_trigger", "sdk_reasonableness", "product_completeness"]
+    },
+    {
+      "id": "CASE-3",
+      "category": "screenshot-analysis",
+      "type": "integration",
+      "name": "截图含通话/RTC 界面",
+      "prompt": "帮我实现这个 App",
+      "images": ["static/image/feishu_view.png", "static/image/feishu_rtc.png"],
+      "expected_behavior": "拆分范围，聊天部分在本 skill 处理，视频通话标记为 Nexconn Call（跨技能），明确告知拆分",
+      "scoring_dimensions": ["screenshot_understanding", "skill_trigger", "sdk_reasonableness", "product_completeness"]
+    },
+    {
+      "id": "CASE-4",
+      "category": "screenshot-analysis",
+      "type": "integration",
+      "name": "截图驱动的完整实现",
+      "prompt": "用 Web Chat UI 实现这个群聊页面，给我代码",
+      "images": ["static/image/feishu_@.png"],
+      "expected_behavior": "确认 Web Chat UI 支持 Group Channel，分析功能点，走集成工作流，生成可运行代码",
+      "scoring_dimensions": ["screenshot_understanding", "sdk_reasonableness", "code_compilable", "code_quality", "maintainability", "product_completeness"]
+    }
+  ]
+}

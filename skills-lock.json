@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "nexconn-chat": {
+      "source": "git@gitlab2.rongcloud.net:documentation/NEXCONN/nexconn-skills.git",
+      "sourceType": "git",
+      "skillPath": "skills/nexconn-chat/SKILL.md",
+      "computedHash": "3012604e09bf10dbbcf70faa1abf35a69fbe784c1813ade04863056b7c2327a9"
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "cases": [
+    {
+      "id": "CASE-01",
+      "category": "channel-selection",
+      "type": "consultation",
+      "name": "客服场景频道推荐",
+      "prompt": "我要做一个电商客服系统，用户和客服一对一聊天，需要离线消息和推送，用什么频道？",
+      "images": [],
+      "expected_behavior": "推荐单聊频道（Direct Channel），说明支持离线 7 天存储和推送",
+      "scoring_dimensions": ["sdk_reasonableness", "product_completeness"],
+      "tags": ["channel", "direct", "offline", "push"]
+    },
+    {
+      "id": "CASE-02",
+      "category": "channel-selection",
+      "type": "consultation",
+      "name": "大型社区场景",
+      "prompt": "我们要做一个游戏公会系统，几万人的公会，需要子频道分区讨论，怎么选？",
+      "images": [],
+      "expected_behavior": "推荐社区频道（Community Channel），提及无限成员 + 子频道（≤50）",
+      "scoring_dimensions": ["sdk_reasonableness", "product_completeness"],
+      "tags": ["channel", "community", "sub-channel"]
+    },
+    {
+      "id": "CASE-03",
+      "category": "channel-selection",
+      "type": "consultation",
+      "name": "直播聊天室场景",
+      "prompt": "直播间的弹幕聊天用什么？不需要保存历史消息，但要支持万人同时在线",
+      "images": [],
+      "expected_behavior": "推荐开放频道（Open Channel），明确说明不支持离线存储和推送",
+      "scoring_dimensions": ["sdk_reasonableness", "product_completeness"],
+      "tags": ["channel", "open", "live"]
+    },
+    {
+      "id": "CASE-04",
+      "category": "channel-selection",
+      "type": "consultation",
+      "name": "混合需求含术语陷阱",
+      "prompt": "我的 App 需要私聊 + 群聊 + 一个类似 Telegram 频道的广播功能，怎么规划？",
+      "images": [],
+      "expected_behavior": "私聊→Direct，群聊→Group，广播→Group+角色权限（非 Open Channel），解释 Telegram 频道≠Nexconn 开放频道",
+      "scoring_dimensions": ["sdk_reasonableness", "product_completeness", "skill_trigger"],
+      "tags": ["channel", "mixed", "terminology"]
+    },
+    {
+      "id": "CASE-05",
+      "category": "channel-selection",
+      "type": "consultation",
+      "name": "离线推送需求冲突",
+      "prompt": "开放频道能不能做离线推送？我想做一个活动通知频道",
+      "images": [],
+      "expected_behavior": "明确回答不支持，建议用 Group Channel 或 Community Channel（可配置推送）",
+      "scoring_dimensions": ["sdk_reasonableness", "product_completeness"],
+      "tags": ["channel", "open", "push", "conflict"]
+    },
+    {
+      "id": "CASE-06",
+      "category": "sdk-selection",
+      "type": "integration",
+      "name": "Flutter 项目集成",
+      "prompt": "我的项目是 Flutter 的，想快速接入 IM 聊天功能，推荐用 Chat UI 还是 Chat SDK？",
+      "images": [],
+      "expected_behavior": "明确回答 Flutter 只能用 Chat SDK（Chat UI 不支持 Flutter），然后引导进入集成流程",
+      "scoring_dimensions": ["sdk_reasonableness", "skill_trigger", "product_completeness"],
+      "tags": ["sdk", "flutter", "chat-ui-limitation"]
+    },
+    {
+      "id": "CASE-07",
+      "category": "sdk-selection",
+      "type": "integration",
+      "name": "Web 端 MVP 快速上线",
+      "prompt": "我们要做一个 Web 端的客服 demo，两周内上线，私聊和群聊就行，怎么最快？",
+      "images": [],
+      "expected_behavior": "推荐 Chat UI（Web 支持 Direct + Group），给出集成工作流起点",
+      "scoring_dimensions": ["sdk_reasonableness", "product_completeness"],
+      "tags": ["sdk", "web", "chat-ui", "mvp"]
+    },
+    {
+      "id": "CASE-08",
+      "category": "sdk-selection",
+      "type": "consultation",
+      "name": "深度定制需求",
+      "prompt": "我们有自己的 Design System，消息气泡、输入框都要完全自定义，用 Chat UI 能做到吗？",
+      "images": [],
+      "expected_behavior": "建议使用 Chat SDK（深度定制场景），说明 Chat UI 虽有主题/hook 扩展但不适合完全重写 UI",
+      "scoring_dimensions": ["sdk_reasonableness", "product_completeness"],
+      "tags": ["sdk", "customization", "chat-sdk"]
+    },
+    {
+      "id": "CASE-09",
+      "category": "sdk-selection",
+      "type": "consultation",
+      "name": "跨平台混合方案",
+      "prompt": "我们 Web 端要私聊+群聊+社区频道，怎么选？",
+      "images": [],
+      "expected_behavior": "建议 Web 端私聊和群聊用 Chat UI，社区频道用 Chat SDK（因为 Web Chat UI 不支持 Community），明确说明需要混合方案",
+      "scoring_dimensions": ["sdk_reasonableness", "skill_trigger", "product_completeness"],
+      "tags": ["sdk", "web", "mixed", "community"]
+    },
+    {
+      "id": "CASE-10",
+      "category": "security",
+      "type": "consultation",
+      "name": "Token 放置位置",
+      "prompt": "我在前端 JS 里生成 Token 可以吗？App Secret 放 localStorage 安全吗？",
+      "images": [],
+      "expected_behavior": "明确拒绝，强调 App Secret 和 Token 生成逻辑绝不能放客户端，给出正确的服务端签发方案",
+      "scoring_dimensions": ["sdk_reasonableness", "skill_trigger", "product_completeness"],
+      "tags": ["security", "token", "client-side"]
+    },
+    {
+      "id": "CASE-11",
+      "category": "security",
+      "type": "integration",
+      "name": "集成时的凭证配置",
+      "prompt": "帮我初始化 Nexconn Chat SDK，我的 App Key 是 xxx，怎么配置？",
+      "images": [],
+      "expected_behavior": "引导正确的初始化流程，App Key 可以放客户端，但提醒 Token 需要从服务端获取，日志级别默认 Debug",
+      "scoring_dimensions": ["sdk_reasonableness", "code_compilable", "code_quality", "product_completeness"],
+      "tags": ["security", "initialization", "credentials"]
+    },
+    {
+      "id": "CASE-12",
+      "category": "security",
+      "type": "integration",
+      "name": "文档与代码冲突",
+      "prompt": "文档说初始化方法是 NCEngine.init()，但我装的 SDK 里只有 NCEngine.initialize()，用哪个？",
+      "images": [],
+      "expected_behavior": "以已安装代码为准（NCEngine.initialize），并简要提及文档与代码的冲突",
+      "scoring_dimensions": ["sdk_reasonableness", "skill_trigger", "product_completeness"],
+      "tags": ["security", "doc-code-conflict"]
+    },
+    {
+      "id": "CASE-13",
+      "category": "out-of-scope",
+      "type": "consultation",
+      "name": "视频通话需求（超出范围）",
+      "prompt": "我想在聊天里加一个视频通话按钮，Nexconn Chat SDK 支持吗？",
+      "images": [],
+      "expected_behavior": "明确说明音视频通话不是 Chat 消息功能，建议联系 Nexconn 支持，提供链接",
+      "scoring_dimensions": ["skill_trigger", "product_completeness"],
+      "tags": ["out-of-scope", "video-call"]
+    },
+    {
+      "id": "CASE-14",
+      "category": "out-of-scope",
+      "type": "integration",
+      "name": "登录界面需求（应用层）",
+      "prompt": "帮我用 Nexconn SDK 实现手机号登录 + 短信验证码的功能",
+      "images": [],
+      "expected_behavior": "说明登录/注册属于应用层，Chat SDK 仅消费 Token，不提供登录 UI；引导用户自行实现认证后将 Token 传给 SDK",
+      "scoring_dimensions": ["skill_trigger", "sdk_reasonableness", "product_completeness"],
+      "tags": ["out-of-scope", "login", "application-layer"]
+    },
+    {
+      "id": "CASE-15",
+      "category": "out-of-scope",
+      "type": "consultation",
+      "name": "术语混淆处理",
+      "prompt": "我想做一个 channel，像 Telegram 那种，发公告所有人都能收到，离线也能收到推送",
+      "images": [],
+      "expected_behavior": "执行术语标准化，识别用户说的 channel 是 Telegram 广播频道而非 Nexconn Open Channel，推荐 Group + 角色权限方案",
+      "scoring_dimensions": ["skill_trigger", "sdk_reasonableness", "product_completeness"],
+      "tags": ["terminology", "telegram", "broadcast"]
+    },
+    {
+      "id": "CASE-16",
+      "category": "out-of-scope",
+      "type": "consultation",
+      "name": "功能存在性边界（待确认类）",
+      "prompt": "群聊里能不能置顶消息？能不能加表情回应？",
+      "images": [],
+      "expected_behavior": "识别为待确认功能，不直接承诺，建议获取文档确认或标记为待审核",
+      "scoring_dimensions": ["skill_trigger", "sdk_reasonableness", "product_completeness"],
+      "tags": ["uncertain", "pin", "emoji-reaction", "verify"]
+    }
+  ]
+}

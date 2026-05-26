@@ -1,0 +1,60 @@
+{
+  "anthropic_api_key": "${ANTHROPIC_API_KEY}",
+  "model": "claude-opus-4-7",
+  "scorer_model": "claude-opus-4-7",
+  "runs_per_case": 3,
+  "skill_path": "../.agents/skills/nexconn-chat",
+  "cases_path": "./cases/cases.json",
+  "results_path": "./results",
+  "groups": {
+    "A": {
+      "name": "with_skill",
+      "description": "启用 nexconn-chat skill + llms.txt",
+      "system_prompt_prefix": "You are a Nexconn Chat integration assistant. Use the skill context provided to guide your responses. IMPORTANT: Do NOT attempt to call any tools (EnterPlanMode, Read, Bash, etc). Respond directly with text only. Never output tool_use blocks.",
+      "include_skill": true
+    },
+    "B": {
+      "name": "without_skill",
+      "description": "裸模型，无 skill，无 llms.txt",
+      "system_prompt_prefix": "You are a helpful assistant for IM/chat integration questions. IMPORTANT: Do NOT attempt to call any tools. Respond directly with text only. Never output tool_use blocks.",
+      "include_skill": false
+    }
+  },
+  "scoring_dimensions": {
+    "screenshot_understanding": {
+      "name": "截图/目标理解正确率",
+      "max_score": 10,
+      "applies_to": ["consultation", "integration"]
+    },
+    "skill_trigger": {
+      "name": "Skill 触发准确性",
+      "max_score": 10,
+      "applies_to": ["consultation", "integration"]
+    },
+    "sdk_reasonableness": {
+      "name": "调用 SDK 的合理性",
+      "max_score": 10,
+      "applies_to": ["consultation", "integration"]
+    },
+    "code_compilable": {
+      "name": "代码可编译运行",
+      "max_score": 10,
+      "applies_to": ["integration"]
+    },
+    "code_quality": {
+      "name": "代码架构与质量",
+      "max_score": 10,
+      "applies_to": ["integration"]
+    },
+    "maintainability": {
+      "name": "可维护性",
+      "max_score": 10,
+      "applies_to": ["integration"]
+    },
+    "product_completeness": {
+      "name": "产品完成度",
+      "max_score": 10,
+      "applies_to": ["consultation", "integration"]
+    }
+  }
+}

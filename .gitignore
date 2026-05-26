@@ -1,0 +1,10 @@
+.DS_Store
+static/
+.agents/
+eval/.venv/
+eval/results/
+eval/cases-agent/CASE-*-A.md
+__pycache__/
+*.pyc
+node_modules/
+.claude/
